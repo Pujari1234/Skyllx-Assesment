@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <style>
+         :root {
+            --primary-color: #f77062;
+            --secondary-color: #e55a4e;
+            --text-color: #000;
+            --bg-gradient: linear-gradient(135deg, oklch(95.381% 0.15754 111.762), #ee2df1);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6rem;
+            list-style: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-left: 200px;
+        }
+
+        .nav-links img {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .main-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex-grow: 1;
+        }
+
+        .hero-section {
+            display: flex;
+            margin-top: -35px;
+            margin-right: -36px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: black;
+            display: flex;
+            letter-spacing: 10px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: black;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            margin-top: -2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 700px;
+            height: 700px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .button {
+            padding: 0.75rem 1.5rem;
+            width: 200px;
+            height: 40px;
+            background-color: #f77062;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            margin-top: 40px;
+            
+        }
+
+        .button:hover {
+            background-color: #e55a4e;
+            transform: translateY(-3px);
+
+        }
+
+        .gallery-section {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .image-gallery {
+              flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .image-gallery img {
+           
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-gallery .image1 {
+            grid-row: span 2;
+            height: 520px;
+            width: 300px;
+            margin-top: 115px;
+            margin-left: 40px;
+        }
+
+        .image-gallery .image2 {
+            height: 250px;
+            width: 300px;
+            margin-top: 117px;
+        }
+
+        .image-gallery .image3 {
+            height: 250px;
+            width: 300px;
+            margin-top: 4px;
+        }
+
+        .call-to-action {
+            flex: 1;
+            background-color: #f77062;
+            color: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            height: 300px;
+            width: 650px;
+            margin-top: 120px;
+        }
+
+        .call-to-action small {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            display: block;
+            white-space: nowrap;
+            color: black;
+            margin: 10px -300px 20px -10px;
+            transition: color 0.3s ease;
+        }
+
+        .call-to-action h2 {
+            font-size: 2.5rem;
+            white-space: nowrap;
+            margin: 30px 40px 20px -10px;
+            color: black;
+            transition: color 0.3s ease;
+        }
+
+        .call-to-action:hover small,
+        .call-to-action:hover h2 {
+            color: white;
+        }
+
+        .call-to-action .button {
+            color: black;
+            border: 2px solid #f77062;
+            padding: 0.75rem 2rem;
+            align-self: center;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .call-to-action {
+            flex: 1;
+            background-color: #f77062;
+            color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 200px;
+        }
+
+        .button {
+            padding: 0.75rem 1.5rem;
+            background-color: #f77062;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-left: -40px;
+        }
+
+        .click-button button {
+            background-image: url('icons8-arrow-30.png');
+            background-repeat: no-repeat;
+            background-position: right 1px center;
+            width: 150px;
+            height: 45px;
+            gap: 2rem;
+            margin: 0px 100px 200px 20p;
+            background-position: right 10px center;
+            transition: background-position 0.3s ease;
+        }
+
+        .click-button button:hover {
+            background-position: right 20px center;
+        }
+
+       .footer {
+            background-color: var(--primary-color);
+            color: black;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: #f77062;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                margin-left: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero-section {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Order</a></li>
+                <li><a href="#">Food</a></li>
+                <li><a href="#">Restaurant</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <img src="menu-bar.png" alt="">
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>LOREM IPSUM</h1><br><br>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec ornare luctus quam et tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, et tincidunt erat pretium. Sed pulvinar, massa ac porta viverra.</p>
+                <button class="button">Click Me</button>
+            </div>
+            <div class="hero-image">
+                <img src="pexels-robin-stickel-70497.jpg" alt="Burger and Fries">
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="image-gallery">
+                <img class="image1" src="pexels-rachel-claire-6752433.jpg" alt="Restaurant Sign">
+                <img class="image2" src="pexels-mister-mister-3434523.jpg" alt="Plates of food">
+                <img class="image3" src="pexels-eva-bronzini-6141651.jpg" alt="Outdoor seating area">
+            </div>
+            <div class="call-to-action">
+                <small>LOREM IPSUM</small>
+                <h2>LOREM IPSUM SET ADEMIR</h2>
+                <div class="click-button">
+                    <button class="button">Click</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Simplotel is a Bangalore. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
